@@ -2,6 +2,7 @@ package server
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 
@@ -28,6 +29,6 @@ func Run() {
 
 	err = http.ListenAndServe(":"+port, nil)
 	if err != nil {
-		panic(err)
+		log.Fatal(err)
 	}
 }

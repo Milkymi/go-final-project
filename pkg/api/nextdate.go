@@ -72,16 +72,16 @@ func nextDayHandler(w http.ResponseWriter, r *http.Request) {
 	repeat := r.FormValue("repeat")
 
 	var now time.Time
-	var err error
 
 	if nowStr == "" {
 		now = time.Now()
 	} else {
-		now, err = time.Parse(dateFormat, nowStr)
+		parsed, err := time.Parse(dateFormat, nowStr)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
 		}
+		now = parsed
 	}
 
 	next, err := NextDate(now, date, repeat)

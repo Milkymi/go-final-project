@@ -150,14 +150,14 @@ func UpdateTask(task *Task) error {
 func DeleteTask(id string) error {
 	Init("scheduler.db")
 
-	idInt, err := strconv.ParseInt(id, 10, 64)
+	taskID, err := strconv.ParseInt(id, 10, 64)
 	if err != nil {
 		return err
 	}
 
 	query := `DELETE FROM scheduler WHERE id = ?`
 
-	res, err := db.Exec(query, idInt)
+	res, err := db.Exec(query, taskID)
 	if err != nil {
 		return err
 	}

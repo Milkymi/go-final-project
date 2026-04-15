@@ -2,6 +2,7 @@ package main
 
 import (
 	"go1f/pkg/server"
+	"log"
 
 	"go1f/pkg/db"
 )
@@ -9,7 +10,7 @@ import (
 func main() {
 	err := db.Init("scheduler.db")
 	if err != nil {
-		panic(err)
+		log.Fatal(err)
 	}
 	server.Run()
 }
